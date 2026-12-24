@@ -5,7 +5,7 @@ description: "Organize planned or ongoing code changes and long coding conversat
 
 # Human-Reviewable Code
 
-Shape work so a human can understand, evaluate, and verify it. Aim for the smallest coherent change, not the smallest diff. A substantial code change can deserve a short PR description; neither line count nor explanation length proves reviewability.
+Aim for the smallest coherent change a reviewer can understand and verify.
 
 Apply this guidance throughout the explicitly selected task, using only the sections relevant to the request. Help plan a new change, reshape ongoing work, turn a conversation into chunk briefs, or prepare PR documentation. A planning or drafting request does not start implementation.
 
@@ -22,17 +22,17 @@ State the chunk's outcome, important invariant, included work, exclusions, and c
 
 ## Keep implementation understandable
 
-Coherent scope also needs readable implementation. Separate concrete responsibilities, such as version discovery, process execution, package-manager decisions, downloads, and environment changes, into purpose-named modules where they clarify ownership or testing. Use small public APIs and private helpers; merely relocating dense code does not improve reviewability. Keep orchestration readable in execution order so permissions, defaults, side effects, install/check branches, errors, and rechecks are easy to trace.
-
-Prefer descriptive functions and clear multi-line control flow over compressed statements or nested conditionals. Split at real responsibility or testing boundaries, without generic frameworks, excessive files, speculative abstractions, or arbitrary file-size and export-count limits. Follow the repository's language and module conventions deliberately rather than prescribing one language, module system, or directory layout.
+Follow the project’s conventions. Separate responsibilities where that makes ownership or testing clearer. A reviewer should be able to trace permissions, defaults, side effects and failures from the entrypoint. For example, keep an audit’s read-only path distinct from installation and its rechecks.
 
 Organize focused behavioral unit tests around the owning modules and retain tests of the composed workflow and actual public entrypoint. A wrapper that drops a read-only flag can turn an audit into an installation even when helper tests pass. Check consequential argument forwarding, working directory, exit status, and side effects at that boundary. Preserve behavior during refactors; use targeted before/after comparisons when useful. Simulated platform tests or another platform's interpreter running locally do not establish native installation acceptance; retain those verification gaps.
 
-Document the current usable system so it stands on its own. Keep roadmaps, deferred commands, review checkpoints, tickets, and conversation history in planning or handoff records, while retaining relevant limitations and native-validation gaps in usage docs. For command catalogs, keep one short discoverability index and place detailed usage, prerequisites, defaults, side effects, failures, and verification beside the implementation, such as in a command-family README. Link to owning runbooks rather than duplicating inventories; explain naming grammar and how public commands map to implementation using working examples. Adapt this organization to existing repository conventions.
+If verification stalls, diagnose the failure and try another authorized check of the same behavior. Finish independent checks. Report what each proves and which acceptance criteria remain unverified. Ask before changing the agreed outcome or dropping a requirement.
+
+Write usage docs for someone using the current system. Keep command discovery in a short index and link to working examples, prerequisites, effects, failures and verification near the implementation. Put deferred work and decision history in the handoff.
 
 Avoid unrelated cleanup and code compression intended merely to shrink the diff. Explain non-obvious rationale and constraints close to the code or in appropriate documentation; do not remove useful comments or docs to shorten a PR.
 
-Reassess at meaningful discoveries and before handoff, not after every edit. Pause before introducing independent behavior, materially changing another contract, taking on a new subsystem responsibility, or substantially increasing risk beyond the agreed chunk. Ordinary implementation details and necessary tests within the agreed behavior are not automatically scope expansion.
+During longer changes, flag discoveries that affect scope, risk or verification while the reviewer can still intervene. Pause before introducing independent behavior, materially changing another contract, taking on a new subsystem responsibility, or substantially increasing risk beyond the agreed chunk. Ordinary implementation details and necessary tests within the agreed behavior are not automatically scope expansion.
 
 When pausing, explain the discovery, the current state, why it changes the review burden, and the recommended boundary or scope adjustment. Preserve unfinished work and identify what is incomplete. Do not automatically reset, stash, split branches, or rewrite commits to manufacture a cleaner boundary.
 
@@ -64,7 +64,7 @@ Preparing the sequence does not create documents, issues, or agent tasks and doe
 
 ## Prepare a scannable PR
 
-For a new description or an existing one, inspect the intended base/head, actual diff, repository PR template, relevant issue context, and verification results. Keep local work separate from a remote PR's reviewed revisions. Tie checks to the change they actually tested, and label missing, partial, or stale evidence. Describe this PR, not the whole conversation, roadmap, or eventual feature.
+For a new description or an existing one, inspect the intended base/head, actual diff, repository PR template, relevant issue context, and verification results. Keep local work separate from a remote PR's reviewed revisions. Tie checks to the change they actually tested, and label missing, partial, or stale evidence. Give reviewers the evidence they need for this PR. Keep private planning notes and unrelated conversation out of the title and body.
 
 Read [references/pr-writing.md](references/pr-writing.md) when drafting or editing PR documentation. Preserve required template fields and accurate issue relationships. Use a descriptive title, a short explanation of why the change exists, substantive behavior changes, compact verification, and review-critical notes. Omit empty headings, repeated summaries, file-by-file narration, generic claims, and agent-session chronology.
 

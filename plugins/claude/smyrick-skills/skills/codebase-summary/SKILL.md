@@ -11,14 +11,14 @@ Explain how a repository works from evidence in the repository. Keep exploration
 
 ## Choose the output mode
 
-Infer the mode from the request and state it before substantial work:
+Infer the mode from the request. Before substantial work, state the mode and which paths you’ll trace. Give a brief update if the evidence changes the scope or reveals a consequential conflict.
 
 - **Explore:** answer a question or summarize the architecture in chat. Do not create or edit files.
 - **Artifact:** create or update architecture documentation. Use `ARCHITECTURE.html` by default, or Markdown only when explicitly requested.
 
 If the request is ambiguous, use Explore mode. In Artifact mode, honor an explicit path. Otherwise preview the proposed artifact and ask before writing to the repository root. Never replace an existing architecture artifact without approval.
 
-Choose the smallest useful depth:
+Answer a focused question directly. For an architecture overview or artifact, choose the smallest useful depth:
 
 | Depth | Include |
 | --- | --- |
@@ -39,34 +39,17 @@ Read [references/analysis-guide.md](references/analysis-guide.md) when the reque
 5. Inspect tests, configuration, and deployment files when they materially clarify behavior.
 6. Separate observed facts from inference, and call out unresolved ambiguity.
 
-Prefer representative paths over exhaustive inventories. Do not document every file or infer runtime behavior from names alone.
+If a path ends at generated code or an inaccessible dependency, check callers, schemas or tests for the contract. Trace the other paths and mark where observation ends. When documentation or a proposed explanation conflicts with the code, show the exact point of divergence.
 
-## Keep an evidence ledger
+## Keep claims traceable
 
-Record evidence while exploring. Every material architectural claim must cite at least one repository source using a repo-relative path plus a symbol, key, heading, or line when practical.
+Cite each material claim with a repository-relative path and, where practical, a symbol, key, heading or line. Label inference. For example, a queue declaration alone cannot establish that a worker retries failed jobs.
 
-Use this shape internally and in artifacts where useful:
-
-| Claim | Evidence | Confidence |
-| --- | --- | --- |
-| The HTTP server starts here | `src/server.ts` — `startServer()` | High |
-| Requests pass through authorization | `src/http/router.ts` — `router.use(auth)` | High |
-| This queue appears to handle retries | `src/jobs/retry.ts` and related tests | Medium; inferred |
-
-For chat answers, place citations directly after the supported claim. For HTML, use visible `<cite><code>path — symbol</code></cite>` text or a Source column; do not hide provenance in comments or tooltips. Mark inference explicitly and never present stale documentation as code-backed fact.
+Put citations beside claims in chat or Markdown. In HTML, use visible `<cite><code>path — symbol</code></cite>` text or a Source column.
 
 ## Explore mode
 
-Answer the user’s question directly, then provide only the structural detail needed to support it. A useful concise answer usually includes:
-
-- project type and runtime shape;
-- primary entry points and invocation paths;
-- core modules and their responsibilities;
-- one representative data or request flow;
-- important uncertainty or conflicting documentation;
-- source citations for every material claim.
-
-Do not offer to write a file unless a durable artifact would clearly help or the user asks for one.
+Lead with the answer. For a flow question, follow one representative input from entry to outcome, naming the modules responsible. Include uncertainty where it affects the explanation. Offer a file only when requested or clearly useful.
 
 ## Artifact mode
 
@@ -112,7 +95,7 @@ Create Markdown only when explicitly requested. Use the same evidence rules and 
 
 ## Validate before presenting
 
-Run the strongest checks available without changing source files:
+Check that the diagram and prose agree with the same traced paths. Apply the relevant checks to the requested format without changing source files:
 
 1. Parse the HTML with an available standards-aware parser or linter.
 2. Confirm there are no duplicate IDs, unresolved references, or unreplaced template tokens.
@@ -122,7 +105,7 @@ Run the strongest checks available without changing source files:
 6. Render at desktop and narrow widths, in light and dark modes, when a browser is available; check keyboard navigation and the console.
 7. If rendering is unavailable, report that only static validation was completed.
 
-Present the key findings in chat, identify the selected depth and theme, link the saved artifact if one was requested, and disclose validation limitations.
+Fix and recheck defects in the authorized artifact. Link the saved result, summarize findings and disclose any failed or unavailable checks. Ask before substituting another format.
 
 ## Boundaries
 

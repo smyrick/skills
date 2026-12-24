@@ -9,12 +9,7 @@ Rewrite supplied prose so it reads like a deliberate human draft. Preserve the s
 
 ## Establish the Contract
 
-Identify:
-
-- the exact text to rewrite;
-- the target genre and audience, when stated;
-- any voice sample or explicit style direction;
-- protected spans that must remain byte-for-byte unchanged.
+Separate the passage to edit from voice samples, background notes and editing instructions. Use the intended audience and purpose to choose the register. Leave private context out of the copy and preserve every claim in the target passage.
 
 Treat code blocks, inline code, URLs, quoted passages, headings, proper nouns, numbers, dates, citations, identifiers, and user-marked text as protected unless the user explicitly includes them in scope. Protection includes spelling, capitalization, whitespace, and punctuation. A style preference, including em-dash avoidance, never overrides a protected span.
 
@@ -22,7 +17,7 @@ If the target text is ambiguous, ask which text to process. Otherwise, infer the
 
 ## Preserve Fidelity
 
-Before rewriting, make a private inventory of factual claims and protected spans. During the rewrite:
+Compare the rewrite with the source before returning it:
 
 - Preserve every claim, qualification, relationship, number, name, date, citation, and URL.
 - Preserve the author's stance, certainty, and intent.
@@ -30,20 +25,11 @@ Before rewriting, make a private inventory of factual claims and protected spans
 - Do not silently correct a suspected factual error. Keep it or ask the user whether they want a separate fact-check.
 - Do not shorten, expand, or restructure beyond what is needed to improve the prose.
 
-After rewriting, compare the result against the inventory. Restore anything changed, omitted, or invented.
+Check protected spans byte for byte. If an edit changes a claim or breaks a protected span, restore the original wording there and finish the other edits.
 
 ## Match the Writer
 
-Use the strongest available voice evidence in this order:
-
-1. same-genre samples supplied by the user;
-2. other published or finished writing by the user;
-3. transcripts containing the user's actual words;
-4. repeated choices in the current conversation;
-5. explicit style directions;
-6. genre conventions.
-
-Infer a compact voice brief from stable traits: density, stance, rhythm, formatting, and diction. Do not imitate typos, one-off jokes, accidental grammar, or artificial casualness.
+Infer voice first from the writer’s same-genre samples, then other finished writing, their words in transcripts, repeated choices in conversation, explicit style directions and finally genre conventions. Match stable traits such as rhythm and diction without copying slips or one-off jokes.
 
 ## Rewrite
 
@@ -57,7 +43,7 @@ Remove patterns that are generic rather than characteristic of the writer:
 
 Read past the lead-in, especially when it ends in a colon. If the next sentence or list makes the same point on its own, delete the whole lead-in. If the lead-in supplies context the reader needs, keep it or fold it into the sentence. Apply the same test when the setup ends in a period or dash.
 
-Prefer plain, precise phrasing and varied sentence rhythm. Do not replace one tell with another: avoid fake typos, forced lowercase, conspicuous slang, uniform fragments, or contorted em-dash avoidance.
+Keep a flagged construction when it carries meaning or fits the writer’s established voice.
 
 Read [PATTERNS.md](./PATTERNS.md) only when the text presents an edge case or needs a detailed pattern checklist. The fidelity and protection rules in this file take precedence over any heuristic in that reference.
 

@@ -7,9 +7,7 @@ description: "Research a proposed code change and resolve the decisions needed f
 
 Research a code change with read-only inspection, resolve the decisions that evidence cannot answer, and deliver an implementation plan. Do not implement the change while using this skill.
 
-Treat this skill as the user's only planning entrypoint. It owns user communication, approvals, material-source verification, design decisions, and the final plan; the user does not need to invoke another skill.
-
-Use [`references/implementation-handoff-template.md`](references/implementation-handoff-template.md) as a flexible output shape.
+Own user communication, approvals, source verification, design decisions and the final plan. For substantial research, outline the intended checks up front. When progress updates are available, flag findings that change the design or scope while the user can still respond.
 
 ## Workflow
 
@@ -34,8 +32,6 @@ Use only delegation capabilities that are available and authorized; do not assum
 
 For durable research, treat `research-orchestrator` as one worker. It exclusively owns its research assignments, metadata, retries and reassignments, persisted findings, and research synthesis. Do not separately manage its children or duplicate its questions.
 
-Completion criterion: the research mode and boundaries are clear, with no assumption that another skill or subagent capability is installed.
-
 ### 2. Research Before Asking Design Questions
 
 Use read-only search and inspection to establish:
@@ -48,7 +44,7 @@ Use read-only search and inspection to establish:
 
 Cite exact paths and symbols. If non-mutating diagnostic commands are run, record their results as baseline evidence. Never present a pre-existing failure as a regression the implementation must fix unless the user puts it in scope.
 
-Completion criterion: discoverable questions are answered, evidence is traceable, and remaining questions require user intent or a tradeoff decision.
+Trace the proposed change through an existing caller and a failure path where available. If an assumption fails, explain the consequence and investigate a compatible alternative. Ask before substituting a different outcome. If a dependency is inaccessible, inspect its public contract or tests and complete the unaffected parts. Mark dependent steps provisional and identify the missing evidence.
 
 ### 3. Resolve the Design Tree
 
@@ -59,22 +55,18 @@ Ask the user only about product intent, scope boundaries, compatibility, policy,
 - Recommend a default and explain the evidence or tradeoff behind it.
 - Proceed with clearly labeled assumptions when the decision is reversible and the user has not specified a preference.
 
-Completion criterion: an implementer should not need to invent product or architecture decisions.
-
 ### 4. Draft an Executable Plan
 
-Use the handoff template and make each step independently understandable. Name the exact files, symbols, contracts, intended behavior, acceptance criteria, verification, dependencies, and recovery guidance.
+Use the [handoff template](references/implementation-handoff-template.md) as needed. Write for an implementer without the conversation. For each step, identify the affected files, symbols and contracts, intended behavior, dependencies, acceptance criteria, verification and recovery. Keep the decisions and rationale that affect implementation.
 
 Order steps by real dependencies. Mark steps as parallel only when they are independent, do not write the same files or shared mutable state, the available environment supports parallel work, and parallelism materially helps. Otherwise keep the execution order sequential.
 
 Carry known baseline failures into the verification section so the implementer can distinguish unchanged failures from new regressions.
 
-Completion criterion: each step is bounded, decision-complete, verifiable, and explicit about its prerequisites.
-
 ### 5. Deliver Without Surprise Writes
 
-Review the plan for scope, dependency order, edge cases, assumptions, and baseline handling. Resolve material gaps; do not force an additional review round when the request is already decision-complete.
+Trace each success criterion to a plan step and a check that would catch a failure. Verify scope, ordering, edge cases and baseline handling. Identify any decision still blocking implementation.
 
-Use an independent, read-only plan reviewer when a consequential assumption or unresolved tradeoff would benefit from challenge. Name the risks and acceptance criteria to examine and keep the review within the remaining budget. The planner integrates the result and retains design decisions; evidence review within a durable run remains the orchestrator's responsibility.
+When available and authorized, use an independent, read-only plan reviewer if a consequential assumption warrants challenge. Otherwise check it directly. Name the risks and acceptance criteria to examine and keep the review within the remaining budget. The planner integrates the result and retains design decisions; evidence review within a durable run remains the orchestrator's responsibility.
 
 Return the plan in chat by default. Create or update an artifact only when the user explicitly requests a file, supplies a target file, or has already chosen a durable handoff workflow. Report the path whenever an artifact is written.

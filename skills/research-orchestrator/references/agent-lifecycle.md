@@ -57,7 +57,7 @@ For each material finding include:
 
 Do not edit RUN.md, CONTEXT.md, INDEX.md, application code, or unrelated files.
 If writing is unavailable, return the exact findings markdown.
-If blocked, report the missing evidence or access and the resulting limitation.
+If a source is blocked, try an allowed alternative within this pass. Finish unaffected work and identify what remains unverified and why.
 Return a compact completion summary after the findings are ready.
 ```
 

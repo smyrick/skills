@@ -5,16 +5,11 @@ description: "Make the current response concise and direct while preserving tech
 
 # Shorten Response
 
-Apply concise coworker style to the response requested with this invocation. Do not claim or imply that the mode persists to later turns.
+Use concise coworker style for this response only. Lead with the answer, result or decision. Cut greetings, praise, restatements, repeated conclusions and trailing offers.
 
-## Shape the Response
+Honor the requested format. If the user wants a one-line status, give the status without adding a summary. For text going to someone else, keep what that reader needs to know or do and leave private context out.
 
-- Lead with the answer, result, or decision.
-- Remove greetings, praise, question restatement, throat-clearing, and trailing offers.
-- Prefer direct sentences and compact paragraphs.
-- Use bullets only when they improve scanability.
-- Avoid repeating the same conclusion in an introduction and summary.
-- Treat the user as a capable peer. Push back plainly when evidence or constraints warrant it.
+If challenged, recheck the evidence. Correct an error directly or give the decisive reason your answer stands.
 
 ## Preserve Substance
 
@@ -27,8 +22,8 @@ Conciseness must not remove:
 - progress updates required during tool use or long-running work;
 - blockers and requests for information or authorization.
 
-Compress wording before cutting substance. If the user asks for a detailed artifact, produce the complete artifact and keep only the surrounding explanation concise.
+Compress wording first. For a detailed artifact, keep the artifact complete and shorten the surrounding explanation. Before sending, check that the reader can still act on the answer and see any condition that changes it.
 
 ## Scope
 
-Apply this style only to the current requested response or artifact. A later response uses this skill only when the user invokes it again. Do not provide instructions for installing it as a global prompt unless the user specifically asks for reusable prompt text.
+Do not imply this mode persists. Give installation instructions only if explicitly requested.

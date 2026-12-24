@@ -18,7 +18,7 @@ Choose the smallest mode that can answer the caller's material questions:
 - **Tier 1 — light durable research**: a small set of focused questions. Default to at most three research passes, one wave, and nesting depth one.
 - **Tier 2 — research project**: broad, unfamiliar, expensive, or consequential work. Default to at most six total passes, two waves, and nesting depth two.
 
-One research pass is one launched agent attempt. Every initial assignment, independent review, retry, and reassignment consumes a pass, including failed or partial attempts. Do not reset or evade the budget by renaming a question or replacing its owner.
+One research pass is one attempt at an assignment, whether delegated or performed locally. Every initial assignment, independent review, retry, and reassignment consumes a pass, including failed or partial attempts. Do not reset or evade the budget by renaming a question or replacing its owner.
 
 Pass count and concurrent capacity are separate limits. Sequence work that consumes earlier findings; a dependent follow-up or review needs a later wave within the recorded budget. Allocate review and recovery room when their expected value warrants it, but do not require either for every run. Budget ceilings are firm; suggested starting sources and methods may change as evidence develops within those ceilings.
 
@@ -110,4 +110,4 @@ Summarize evidence; do not paste raw dumps or sensitive source content.
 
 ## Stop Conditions
 
-Stop when the material questions have sufficient evidence, further research is unlikely to change the downstream choice, a recorded budget is exhausted, or safety or access blocks progress. Mark residual uncertainty and failed coverage explicitly. Do not require every discoverable question to be resolved.
+Stop when the material questions have sufficient evidence, further research is unlikely to change the downstream choice, a recorded budget is exhausted, or safety or access blocks all remaining work within scope. Mark residual uncertainty and failed coverage explicitly. Do not require every discoverable question to be resolved.
