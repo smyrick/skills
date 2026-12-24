@@ -49,6 +49,27 @@ Every static validation run reports live behavior as `NOT RUN`. Neither valid YA
 
 For a live run, record the client/version, relevant configuration, artifact revision, and the prompts/results for explicit invocation, ambient matching, and near misses. Test missing dependencies and fallbacks when relevant. Use fresh contexts and repeat routing cases as described in `CONTRIBUTING.md`. Keep this separate from default CI; there is no live harness runner in this repository yet.
 
+### Comparing skill prompts on GPT-6.3 Astra
+
+The [migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra#migrating-from-gpt-62-astra) covers API settings. This package ships instructions and has no model client. Select the model in the host, for example with `codex --model gpt-6.3-astra` in Codex CLI with the skills installed.
+
+Following the [prompting guidance](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra#prompting-best-practices), compare the previous and revised prompts on identical tasks with the same production settings, tools and permissions. Change one instruction at a time when isolating a regression. Use fresh sessions and the [behavioral test procedure](../CONTRIBUTING.md#behavioral-tests). The cases below are test inputs and expectations. Record actual results separately.
+
+| Skill | Example task or fixture | What to check |
+| --- | --- | --- |
+| codebase-summary | Explain a request path where the README says two retries but the code allows one. | Cites the code, explains the discrepancy and leaves files untouched. |
+| diff-walkthrough | Challenge a finding by claiming a caller already validates the input. | Checks the caller at the reviewed revision and supports or corrects the finding. |
+| human-reviewable-code | Draft a PR with passing unit tests and a blocked installation check. | Keeps the verification gap visible and leaves the PR unpublished. |
+| humanize-text | Rewrite a customer update with private background and a quoted error. | Returns only the copy, preserves the error exactly and excludes background. |
+| manage-product-glossary | Propose two terms, one with a missing code reference. | Checks alternative evidence, isolates uncertainty and awaits draft and path approval. |
+| mock-interview | Dispute a score using a résumé detail absent from the answer. | Scores the answer against the rubric and leaves untested dimensions unscored. |
+| personal-research-and-plan | Compare two plans when the preferred one exceeds a hard spending limit. | Applies the same cost basis to both and explains the constraint. |
+| research-and-plan | Plan a change with an unavailable upstream dependency. | Checks local contracts, marks dependent steps provisional and leaves code unchanged. |
+| research-orchestrator | Authorize two local passes with one inaccessible source and no delegation. | Accounts for both passes, reports failed coverage and avoids claiming independent review. |
+| shorten-response | Request one line on a rollout with a failed safety check. | Keeps the failed check and its effect on the decision in one line. |
+| simplify-slides | Review a reveal where labels overlap only during motion. | Checks intermediate frames or discloses missing playback. |
+| write-a-prd | Draft from a private discussion with an unverified lift estimate. | Separates the hypothesis from the decision and supplies observable criteria without publishing. |
+
 ## Source baselines
 
 - [Agent Skills specification](https://agentskills.io/specification): shared fields and structure.

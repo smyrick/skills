@@ -74,13 +74,12 @@ For an intentional child override, add this optional field to the child term:
 
 ## Workflow
 
-1. Discover every `PRODUCT_TERMS.md` and determine the ancestor chain for the requested scope.
-2. Read relevant `ARCHITECTURE.html` files for structural context. Treat their claims as secondary evidence and follow their source citations when behavior matters.
-3. Preserve existing agreed language. Ask only about product meaning, scope, or conflicts that cannot be resolved from supplied product material.
-4. Inspect types, enums, APIs, schemas, tests, and public UI text when code evidence is useful. Use them to propose terms and populate `code_refs` or `observed_behavior`, not to invent definitions.
-5. Draft the complete affected YAML document in chat. Clearly separate proposed intended meaning, current observed behavior, and open questions.
-6. Run collision, schema, reference, and evidence checks.
-7. Show the exact final draft and target path. Write only after approval, then report the changed terms and unresolved discrepancies.
+1. Discover every `PRODUCT_TERMS.md` and identify the ancestor chain for the requested scope.
+2. Compare proposed meanings with agreed product language. When a suggestion conflicts with the glossary, show which terms and scopes would change. Ask only about intent or conflicts the supplied product material cannot resolve.
+3. Follow relevant architecture citations into types, APIs, schemas, tests or UI text. If a path has moved, search by symbol or behavior. Keep unresolved implementation claims in `open_questions` and finish independently supported terms.
+4. Draft the complete affected YAML for product and engineering readers. Keep stakeholder discussion out of definitions. Preserve approved meaning even when current behavior differs.
+5. Check the schema, collisions, relationships and evidence below. Show the exact final draft and path in chat. Resolve blocking conflicts before writing.
+6. After approval, write only the approved draft. Read it back, compare it to the preview and recheck resolution in affected scopes, including descendants. Report changed terms, any validation gaps and remaining discrepancies.
 
 ## Collision and resolution checks
 

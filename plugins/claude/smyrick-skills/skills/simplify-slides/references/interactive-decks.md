@@ -12,11 +12,12 @@ When a phrase or figure becomes the focus, move the existing element when the fo
 
 ## Build for the delivery format
 
-Use the deck’s native builds or transitions when they can carry the same object through the change. In a web deck, use the existing slide state and animate the elements whose meaning changes. Keep the title, adjacent cards, and controls steady. Separate optional inspection from the presenter’s next advance. Use adjacent slides with the same layout when builds are unavailable. Use a brief recording when the behavior of a real interface is the evidence, and give the room a still of the decisive moment.
+Use the deck’s native builds or transitions when they can carry the same object through the change. In a web deck, use the existing slide state and animate the elements whose meaning changes. Keep the title, adjacent cards, and controls steady. Separate optional inspection from the presenter’s next advance. When the format is flexible and builds are unavailable, use adjacent slides with the same layout. Use a brief recording when the behavior of a real interface is the evidence, and give the room a still of the decisive moment.
 
 ## Rehearse the actual sequence
 
 - Check the dense frames and adjacent reveals in presentation mode at the intended stage size. For a 16:9 talk, 1920×1080 and 1280×720 are useful checks. Check narrow width when mobile is part of the delivery. Trim copy or adjust the layout before shrinking the type the room needs to read.
+- For scripted motion, inspect intermediate frames as well as endpoints. For example, a moving label should stay attached to its data point without crossing a neighboring value. Check that the next cue starts from the previous settled position.
 - Walk forward and back using the controls the presenter will use. For a web deck, also try a direct reveal link, reload, and rapid advance or skip. If the presenter uses a clicker, separate notes window, or touch controls, check those paths and verify the notes follow the visible reveal.
 - Make each settled frame work with reduced motion. Cancel interrupted transitions so stale elements do not appear on the next frame. Hide unrevealed text and controls from assistive technology until their cue. If the audience will receive a static export, include the settled frame or sequence that carries the evidence and conclusion. Open the exported file to verify those states made it through.
 

@@ -11,14 +11,7 @@ Run realistic interview practice without inventing candidate, role, company, or 
 
 ## Start with Available Inputs
 
-Use any combination of:
-
-- candidate profile, resume, or story notes;
-- job description or role summary;
-- interview stage and duration;
-- recruiter or process notes;
-- public company or product material;
-- prior practice notes or a scorecard.
+Use available candidate materials, role descriptions, stage and duration, recruiter notes, public company sources and prior practice or scorecards. Keep preparation notes private. A résumé can guide a probe, but only the candidate’s answer counts toward the score.
 
 Partial inputs are valid. State the resulting scope briefly and proceed:
 
@@ -64,24 +57,11 @@ Select a stage-specific persona and rubric from [references/personas-and-rubrics
 
 ## Score by Stage and Evidence
 
-Score only dimensions observable in the selected stage. Examples:
-
-- behavioral or hiring manager: ownership, impact, judgment, collaboration, reflection, and role fit;
-- coding: problem framing, correctness, complexity, testing, and communication;
-- system design: requirements, architecture, scale, reliability, tradeoffs, and validation;
-- case or product judgment: clarification, structure, assumptions, prioritization, evidence, and recommendation;
-- presentation: structure, audience fit, evidence, delivery, and question handling.
+Use the selected rubric and score only what this stage elicited. In a design round, for instance, check how the candidate reasoned about scale or failure before crediting reliability. If a score is challenged, revisit the actual answer and rubric. Cite what supports the score or correct it. Keep evidence from a retry distinct from what the original answer demonstrated. For presentation practice, assess delivery only when you can observe it.
 
 Use the 1-5 scale in the rubric reference only when enough answer evidence exists. Use `N/A` when a dimension was not tested or the evidence is insufficient; never fabricate a numeric score. Every 4 or 5 requires a quote or tight evidence paraphrase. Separate source-backed observations from coaching suggestions, and never invent a stronger candidate story in a revised answer.
 
-Return:
-
-1. an overall stage assessment;
-2. dimension scores with evidence or `N/A`;
-3. the strongest demonstrated signals;
-4. specific gaps;
-5. concrete retry guidance or next drills;
-6. source provenance and material assumptions.
+Give the stage assessment and dimension scores with evidence or `N/A`. Connect the strongest signals and specific gaps to concrete retry advice. Identify source provenance and material assumptions without quoting private preparation notes.
 
 ## Session Notes Are Opt-In
 

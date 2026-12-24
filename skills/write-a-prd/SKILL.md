@@ -9,21 +9,13 @@ Turn a product problem into an outcome-focused, decision-ready product requireme
 
 ## Establish the working mode
 
-Confirm only information that changes the PRD:
-
-- audience and decision owner;
-- product or feature scope;
-- desired output: chat draft, local file, or later publication;
-- source material the user wants treated as authoritative;
-- deadline or launch constraint when relevant.
-
-If these are already clear, proceed without asking. Keep discovery bounded: ask at most three focused questions at a time, explain why unresolved choices matter, and stop interviewing once remaining uncertainty can be recorded under Open Questions.
+Identify the audience, decision owner, scope, requested destination, authoritative inputs and any launch constraint. Use what the user has already supplied. Ask at most three focused questions at a time, only when the answers change the draft. Explain the consequence of each choice. Capture remaining uncertainty under Open Questions.
 
 ## Gather evidence
 
-Start with the user’s problem statement, research, customer evidence, existing requirements, and explicit constraints. Distinguish evidence from assumptions.
+Check the proposed solution against the stated problem, customer evidence, existing requirements and constraints. If they conflict, show the discrepancy and what would resolve it. Distinguish an approved decision from a hypothesis about its impact.
 
-Inspect a repository only when it is available and the PRD depends on an existing product, workflow, technical constraint, or integration. Repository inspection should clarify current user-visible behavior, existing capabilities, dependencies, and constraints—not predetermine the product solution.
+Inspect a repository only when it is available and the PRD depends on an existing product, workflow, technical constraint, or integration. Use the code to establish what users can do today.
 
 When inspecting code:
 
@@ -33,7 +25,7 @@ When inspecting code:
 - label architectural inference and stale-document risk;
 - avoid turning the PRD into an implementation plan.
 
-If implementation research is substantial or uncertain, record the dependency and defer detailed planning to [`research-and-plan`](../research-and-plan/SKILL.md) after the PRD is accepted.
+If a source is missing, look for another authoritative record. Mark affected claims as unverified and finish the independent requirements. For substantial implementation research, record the dependency and defer detailed planning to [`research-and-plan`](../research-and-plan/SKILL.md) after the PRD is accepted.
 
 ## Resolve product decisions
 
@@ -50,7 +42,7 @@ Prefer durable product decisions over module names, file paths, or speculative a
 
 ## Draft the PRD
 
-Use this structure and omit sections only when genuinely inapplicable.
+Use the structure below unless the user supplies a template. Retain each applicable decision in the format the reviewers need. Keep private discussion and raw customer notes out of the draft while preserving the evidence for each decision.
 
 ### Title and document status
 
@@ -118,7 +110,7 @@ Separate resolved decisions from open questions. Give each open question an owne
 Before presenting:
 
 1. Check that requirements trace to the stated problem and goals.
-2. Check that acceptance criteria are externally observable and solution-neutral where possible.
+2. Trace a representative user flow through each requirement. Check that the observable acceptance criteria distinguish success from a plausible failure. Keep them solution-neutral where possible.
 3. Check that scope, non-goals, permissions, failure states, success measures, rollout, and unresolved decisions are explicit.
 4. Verify source-backed claims and label assumptions.
 5. Remove implementation detail that does not constrain product behavior.
@@ -136,9 +128,9 @@ When the user asks to create a GitHub issue or publish elsewhere:
 2. Show the exact title, body, metadata, and destination that will be submitted.
 3. Ask for explicit confirmation of that exact preview.
 4. Publish once using an available authenticated integration.
-5. Return the resulting link and report any metadata the destination changed.
+5. Read back the submitted title, body and metadata against the approved preview. Return the link and report differences or checks you could not complete.
 
-If publication is unavailable, provide a copy-ready draft without claiming it was submitted.
+If submission status is uncertain, check the destination before retrying to avoid duplicates. If publication is unavailable, provide a copy-ready draft and explain the blocker. Ask before changing destinations.
 
 ## Implementation-planning handoff
 
